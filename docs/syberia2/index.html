@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>シベリア2 日本語化パッチ — シベリア シリーズ 日本語化プロジェクト</title>
+<meta name="description" content="Steam 版 シベリア2（Syberia II）を日本語で遊べるようにする、非公式のファンメイドパッチ。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="シベリア2 日本語化パッチ">
+<meta property="og:description" content="Steam 版 シベリア2（Syberia II）を日本語で遊べるようにする、非公式のファンメイドパッチ。">
+<meta property="og:url" content="https://higesho.github.io/syberia-ja/syberia2/">
+<meta property="og:image" content="https://higesho.github.io/syberia-ja/syberia2/img/title.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="jpn" id="jpn"><div class="jpn-band"><a class="jpn-home" href="https://higesho.github.io/ja/">日本語化プロジェクト</a></div></header>
+<script src="https://higesho.github.io/ja/nav.js"></script>
+
+<main class="band">
+<section class="hero">
+<p class="sub">Syberia II</p>
+<h1>シベリア2 日本語化パッチ</h1>
+<p class="tag">Steam 版の「Syberia II」を日本語で遊べるようにする、非公式のファンメイドパッチです。
+メニュー、会話の字幕、ムービーの字幕、電話、持ち物の名前、アレクセイ修道士の本や新聞などの書類を日本語にしています。
+ゲームのフォルダにファイルを置くだけで日本語になり、消せば英語に戻ります。</p>
+<p><a class="dl" href="https://github.com/higesho/syberia-ja/releases/tag/syberia2-v1.0">ダウンロード（GitHub）</a></p>
+</section>
+
+<div class="text">
+<h2>どんなゲーム？</h2>
+<p>シベリア2は、2004年に Microids から発表された、ブノワ・ソカルによるアドベンチャーゲームです。前作「シベリア」の続きの物語です。</p>
+<p>ニューヨークでの暮らしに別れを告げたケイト・ウォーカーは、老発明家ハンス・ボラルバーグと自動人形のオスカーとともに、列車で極北を目指します。
+行き先は、生きたマンモスが今も暮らすという伝説の島、シベリア。
+凍てつく町ロマンスブルク、山上の修道院、ユコール族の住むツンドラを越えて、ケイトはハンスの夢の果てへ向かいます。</p>
+<p>マウスで場面の中を歩き回り、人と話し、手に入れた物を使って先へ進むゲームです。人物の声は英語のままで、字幕が日本語で出ます。
+メニューの「前作のあらすじ」で、前作の物語を日本語の字幕つきで振り返れます。</p>
+</div>
+
+<h2>画面</h2>
+<div class="shots">
+  <figure><img src="img/title.png" alt="タイトル画面" loading="lazy"><figcaption>タイトル</figcaption></figure>
+  <figure><img src="img/opening.jpg" alt="オープニングのムービーの字幕" loading="lazy"><figcaption>オープニング</figcaption></figure>
+  <figure><img src="img/recap.jpg" alt="前作のあらすじのムービーの字幕" loading="lazy"><figcaption>前作のあらすじ</figcaption></figure>
+  <figure><img src="img/train.jpg" alt="列車の中の場面" loading="lazy"><figcaption>列車の中</figcaption></figure>
+  <figure><img src="img/phone.jpg" alt="電話の連絡先" loading="lazy"><figcaption>電話</figcaption></figure>
+  <figure><img src="img/book.jpg" alt="日本語に描き直したアレクセイ修道士の本" loading="lazy"><figcaption>書類</figcaption></figure>
+  <figure><img src="img/menu.jpg" alt="ゲーム中のメニュー" loading="lazy"><figcaption>メニュー</figcaption></figure>
+  <figure><img src="img/load.jpg" alt="ゲームのロードの画面" loading="lazy"><figcaption>ロード</figcaption></figure>
+</div>
+
+<div class="text">
+<h2>入れ方</h2>
+<ol>
+<li>ダウンロードした <code>Syberia2_JP.zip</code> を展開します。</li>
+<li>中の <code>winmm.dll</code> と <code>Syberia2_JP</code> フォルダを、ゲームのフォルダ（<code>Game.exe</code> があるフォルダ）にコピーします。Steam のライブラリで Syberia 2 を右クリックし、「管理」→「ローカルファイルを閲覧」を選ぶと開くフォルダです。</li>
+<li>いつもどおり Steam から起動します。</li>
+</ol>
+<p>初めて起動したときに、日本語の文字列のファイルを <code>Syberia2_JP\cache</code> フォルダに作ります。
+書類や電話の画像は、ゲーム中に初めて表示したときに日本語に描き直して、同じフォルダに置きます。
+ゲームのファイルは書き換えません。</p>
+
+<h2>外し方</h2>
+<p>ゲームのフォルダから <code>winmm.dll</code> と <code>Syberia2_JP</code> フォルダを消します。英語に戻ります。
+セーブデータは英語版と共通です。</p>
+
+<h2>遊ぶときの注意</h2>
+<ul>
+<li>会話の字幕は、オプションの「字幕」が「はい」のときに出ます。</li>
+<li>訳文は <code>Syberia2_JP\text.txt</code>（UTF-8 のテキスト）にあります。自由に直せます。直したあとの起動で、自動で作り直します。ムービーの字幕の区切りは <code>Syberia2_JP\movies.txt</code>、書類の訳は <code>Syberia2_JP\docs</code> フォルダにあります。</li>
+<li>タイトルのロゴ、背景の看板、絵の中の文字は英語のままです。</li>
+<li>円盤を重ねて読む修道士の手紙（円盤が字を隠している画像）は英語のままです。</li>
+<li>ユコール族の言葉とラテン語は、原文の響きのまま残しています。</li>
+<li>書類の日本語の文字は、Windows に入っている BIZ UD フォントなどで描きます。</li>
+<li>セーブの日付は「年/月/日」の順で出ます。</li>
+<li>確かめたのは Steam 版です。GOG 版などでは確かめていません。</li>
+</ul>
+
+<h2>更新の記録</h2>
+<ul>
+<li>v1.0（2026-12-09）: 最初の公開。</li>
+</ul>
+
+<h2>ご意見・誤訳の報告</h2>
+<p>誤訳や不自然な訳に気づいたら、<a href="https://github.com/higesho/syberia-ja/issues">GitHub の Issues</a> で教えてください。</p>
+
+<h2>クレジット</h2>
+<ul>
+<li>このパッチの使用は自己責任でお願いします。</li>
+<li>配布物に原作のプログラムやデータは入っていません。</li>
+</ul>
+</div>
+</main>
+
+<footer class="foot"><div class="band">
+  <p>非公式のファン翻訳です。開発元・販売元とは関係ありません。</p>
+  <p>Syberia は Microids の商標です。ゲームの画像・文章の権利は原作の権利者にあります。</p>
+</div></footer>
+</body>
+</html>
