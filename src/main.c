@@ -107,6 +107,56 @@ static HANDLE WINAPI h_CreateFileA(LPCSTR p, DWORD a, DWORD s, LPSECURITY_ATTRIB
 
 static int g_sybdone;
 static HMODULE (WINAPI *o_LoadLibraryA)(LPCSTR);
+/* ---- セーブの日付を 年/月/日 にする ----
+   Syberia.dll はセーブ欄の日付を sprintf("%02d/%02d/%04d %02d:%02d", 日, 月, 年, 時, 分) で作る。
+   Syberia.dll の取り込み表の sprintf だけを差し替え、この書式のときだけ並べ替える */
+static int (__cdecl *o_vsprintf)(char *, const char *, va_list);
+static int __cdecl h_sprintf(char *buf, const char *fmt, ...)
+{
+    va_list ap;
+    int r;
+    va_start(ap, fmt);
+    if (fmt && !strcmp(fmt, "%02d/%02d/%04d %02d:%02d")) {
+        int d = va_arg(ap, int), mo = va_arg(ap, int), y = va_arg(ap, int), h = va_arg(ap, int), mi = va_arg(ap, int);
+        r = sprintf(buf, "%04d/%02d/%02d %02d:%02d", y, mo, d, h, mi);
+    } else r = o_vsprintf(buf, fmt, ap);
+    va_end(ap);
+    return r;
+}
+
+static void iat_patch(HMODULE m, const char *dll, const char *fn, void *nf)
+{
+    uint8_t *b = (uint8_t *)m;
+    IMAGE_NT_HEADERS *nt = (IMAGE_NT_HEADERS *)(b + ((IMAGE_DOS_HEADER *)b)->e_lfanew);
+    IMAGE_DATA_DIRECTORY *dd = &nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
+    IMAGE_IMPORT_DESCRIPTOR *id;
+    if (!dd->VirtualAddress) return;
+    for (id = (IMAGE_IMPORT_DESCRIPTOR *)(b + dd->VirtualAddress); id->Name; id++) {
+        IMAGE_THUNK_DATA *on, *ft;
+        if (_stricmp((char *)(b + id->Name), dll) || !id->OriginalFirstThunk) continue;
+        on = (IMAGE_THUNK_DATA *)(b + id->OriginalFirstThunk);
+        ft = (IMAGE_THUNK_DATA *)(b + id->FirstThunk);
+        for (; on->u1.AddressOfData; on++, ft++) {
+            DWORD old;
+            if (IMAGE_SNAP_BY_ORDINAL(on->u1.Ordinal)) continue;
+            if (strcmp((char *)((IMAGE_IMPORT_BY_NAME *)(b + on->u1.AddressOfData))->Name, fn)) continue;
+            if (VirtualProtect(&ft->u1.Function, 4, PAGE_READWRITE, &old)) {
+                ft->u1.Function = (DWORD)(uintptr_t)nf;
+                VirtualProtect(&ft->u1.Function, 4, old, &old);
+                logf_("iat %s!%s patched", dll, fn);
+            }
+            return;
+        }
+    }
+}
+
+static void date_patch(HMODULE syb)
+{
+    HMODULE crt = GetModuleHandleA("msvcrt.dll");
+    o_vsprintf = crt ? (void *)GetProcAddress(crt, "vsprintf") : 0;
+    if (o_vsprintf) iat_patch(syb, "MSVCRT.dll", "sprintf", h_sprintf);
+}
+
 static HMODULE WINAPI h_LoadLibraryA(LPCSTR n)
 {
     HMODULE m = o_LoadLibraryA(n);
@@ -119,6 +169,7 @@ static HMODULE WINAPI h_LoadLibraryA(LPCSTR n)
         if (!g_sybdone && !_stricmp(b, "Syberia.dll")) {
             g_sybdone = 1;
             logf_("Syberia.dll loaded at %p", m);
+            date_patch(m);
 #ifdef SYBJP_TEST
             test_syberia_loaded(m);
 #endif
